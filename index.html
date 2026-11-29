@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multilingual Quiz & Learning Hub - Test your knowledge in English, Hindi and Assamese.">
+  <meta name="theme-color" content="#5145cd">
+
+  <title>Multilingual Quiz & Learning Hub</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <a href="#" class="logo">
+    <span class="logo-icon">🧠</span>
+    <span>Quiz<span class="logo-highlight">Hub</span></span>
+  </a>
+
+  <div class="header-controls">
+    <select id="languageSelect" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="as">অসমীয়া</option>
+    </select>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME SECTION -->
+
+  <section id="homeSection">
+
+    <div class="hero">
+      <div class="hero-badge">🎯 LEARN • PLAY • IMPROVE</div>
+
+      <h1 data-i18n="heroTitle">
+        Challenge Your Knowledge!
+      </h1>
+
+      <p data-i18n="heroSubtitle">
+        Explore exciting quizzes, learn new things and discover how much you know.
+      </p>
+
+      <div class="hero-buttons">
+        <button id="exploreBtn" class="primary-btn">
+          Explore Quizzes →
+        </button>
+      </div>
+    </div>
+
+    <section class="welcome-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+          <h2 data-i18n="categoryTitle">Choose Your Quiz Category</h2>
+          <p data-i18n="categorySubtitle">
+            Select a subject and start testing your knowledge.
+          </p>
+        </div>
+      </div>
+
+      <div class="category-grid">
+
+        <button class="category-card" data-category="general">
+          <span class="category-icon">🌍</span>
+          <h3 data-i18n="general">General Knowledge</h3>
+          <p data-i18n="generalDesc">Explore the world around you.</p>
+          <span class="category-link">Start Quiz →</span>
+        </button>
+
+        <button class="category-card" data-category="science">
+          <span class="category-icon">🔬</span>
+          <h3 data-i18n="science">Science & Technology</h3>
+          <p data-i18n="scienceDesc">Discover science and innovation.</p>
+          <span class="category-link">Start Quiz →</span>
+        </button>
+
+        <button class="category-card" data-category="history">
+          <span class="category-icon">🏛️</span>
+          <h3 data-i18n="history">History & Geography</h3>
+          <p data-i18n="historyDesc">Travel through time and places.</p>
+          <span class="category-link">Start Quiz →</span>
+        </button>
+
+        <button class="category-card" data-category="computer">
+          <span class="category-icon">💻</span>
+          <h3 data-i18n="computer">Computer Knowledge</h3>
+          <p data-i18n="computerDesc">Test your digital knowledge.</p>
+          <span class="category-link">Start Quiz →</span>
+        </button>
+
+      </div>
+    </section>
+
+    <section class="features-section">
+      <h2 data-i18n="featuresTitle">Why QuizHub?</h2>
+
+      <div class="features-grid">
+        <div class="feature">
+          <span>🌐</span>
+          <h3 data-i18n="feature1">Three Languages</h3>
+          <p data-i18n="feature1Desc">Learn in your preferred language.</p>
+        </div>
+
+        <div class="feature">
+          <span>⚡</span>
+          <h3 data-i18n="feature2">Instant Results</h3>
+          <p data-i18n="feature2Desc">See your score immediately.</p>
+        </div>
+
+        <div class="feature">
+          <span>📚</span>
+          <h3 data-i18n="feature3">Learn More</h3>
+          <p data-i18n="feature3Desc">Understand answers with explanations.</p>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- QUIZ SECTION -->
+
+  <section id="quizSection" class="quiz-section hidden">
+
+    <div class="quiz-top">
+      <button id="backBtn" class="back-btn">← Back</button>
+      <span id="quizCategory">General Knowledge</span>
+    </div>
+
+    <div class="quiz-progress-info">
+      <span id="questionNumber">Question 1 of 10</span>
+      <span id="questionScore">Score: 0</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <div class="quiz-card">
+
+      <div class="question-header">
+        <span class="question-label">QUESTION</span>
+        <span id="difficultyLabel" class="difficulty">Easy</span>
+      </div>
+
+      <h2 id="questionText">Question will appear here.</h2>
+
+      <div id="optionsContainer" class="options-container"></div>
+
+      <div id="explanationBox" class="explanation-box hidden">
+        <strong id="answerFeedback"></strong>
+        <p id="explanationText"></p>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="nextBtn" class="primary-btn" disabled>
+          Next Question →
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RESULT SECTION -->
+
+  <section id="resultSection" class="result-section hidden">
+
+    <div class="result-card">
+
+      <div class="result-icon">🏆</div>
+
+      <p class="eyebrow">QUIZ COMPLETED</p>
+
+      <h1 data-i18n="resultTitle">Your Result</h1>
+
+      <div class="score-circle">
+        <strong id="finalPercentage">0%</strong>
+        <span data-i18n="scoreLabel">Your Score</span>
+      </div>
+
+      <h2 id="resultMessage">Great effort!</h2>
+
+      <div class="result-stats">
+        <div>
+          <strong id="correctAnswers">0</strong>
+          <span data-i18n="correctLabel">Correct</span>
+        </div>
+
+        <div>
+          <strong id="incorrectAnswers">0</strong>
+          <span data-i18n="incorrectLabel">Incorrect</span>
+        </div>
+
+        <div>
+          <strong id="totalQuestions">0</strong>
+          <span data-i18n="totalLabel">Total</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="retryBtn" class="primary-btn">
+          Try Again
+        </button>
+
+        <button id="homeBtn" class="secondary-btn">
+          Back to Home
+        </button>
+
+        <button id="shareBtn" class="share-btn">
+          Share Result
+        </button>
+      </div>
+
+      <p id="shareStatus" role="status"></p>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 <strong>bidyutscreations</strong>. All Rights Reserved.</p>
+  <p>Created with ❤️ by <strong>Bidyut</strong></p>
+  <p>Multilingual Quiz & Learning Hub</p>
+  <small data-i18n="footerNote">
+    Learn something new every day.
+  </small>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
